@@ -184,10 +184,7 @@ p{text-wrap:pretty}
 .hero__lead{font-size:1.15rem;max-width:36ch;color:var(--ink2)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero__frame{position:relative;overflow:hidden;background:var(--navy);margin:0;min-height:calc(100svh - var(--bar))}
-.hero__planes{position:absolute;left:50%;top:50%;width:max(100%,calc((100svh - var(--bar)) * .75));aspect-ratio:3/4;transform:translate(-50%,-50%)}
-.hero__bg,.hero__fg{position:absolute;left:0;width:100%;height:auto}
-.hero__bg{top:0;transform:translate3d(0,var(--bgy,0px),0) scale(1.06);transform-origin:50% 30%}
-.hero__fg{top:41%;transform:translate3d(0,var(--fgy,0px),0);filter:drop-shadow(0 -12px 20px rgba(10,16,30,.35))}
+.hero__one{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 50%;transform:translate3d(0,var(--bgy,0px),0) scale(1.06);transform-origin:50% 30%}
 .hero__frame figcaption{position:absolute;left:16px;bottom:14px;z-index:2;background:var(--paper);color:var(--ink);font-size:.78rem;padding:5px 10px;font-weight:600;font-stretch:95%}
 
 /* domy */
@@ -371,7 +368,6 @@ p{text-wrap:pretty}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr}
   .hero__frame{order:-1;min-height:0;height:60svh}
-  .hero__planes{width:100%}
   .hero__copy{padding:0 var(--gut) 48px;justify-self:stretch;max-width:none}
   .hero__where{display:none}
   .hero h1{font-size:clamp(3rem,15.5vw,5.2rem);background:var(--paper);width:fit-content;margin:-64px 0 0 calc(var(--gut) * -1);padding:14px 16px 4px var(--gut);position:relative}
@@ -431,7 +427,7 @@ p{text-wrap:pretty}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
   .js .kota:not(.in){--k:1}
-  .hero__bg,.hero__fg{transform:none}
+  .hero__one{transform:none}
   .build{height:auto}
   .build__pin{position:static;height:auto;grid-template-columns:1fr}
   .build__stage{display:none}
