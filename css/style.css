@@ -114,7 +114,6 @@ p{text-wrap:pretty}
 .g-rozvody.on path{stroke-dasharray:.02 .015}
 .g-sdk path{stroke-width:1.2}
 .g-fasada path{stroke-width:4;stroke:#8c96a8}
-.g-zvar path{stroke:var(--ink);stroke-width:1.6}
 .g-doska rect{stroke-width:2.5}
 .sheet__tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);font-size:.86rem}
 .sheet__tb div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 10px 8px;min-width:0}

@@ -140,15 +140,14 @@
   if (f) {
     const svg = $('#planSvg'), msgEl = $('#planMsg'), err = $('#offerErr');
     const chips = $$('input[name="e"]', f);
-    const house = chips.filter(c => c.value !== 'zvar');
     const radio = n => { const r = $(`input[name="${n}"]:checked`, f); return r ? r.value : ''; };
     const txt = n => f.elements[n].value.trim();
     const put = (id, v, empty) => { const d = $(id); d.textContent = v || empty; d.classList.toggle('empty', !v); };
     const message = () => {
       const sel = chips.filter(c => c.checked).map(c => c.dataset.t);
       if (!sel.length) return '';
-      const all = house.every(c => c.checked);
-      const parts = ['Dobrý deň, mám záujem o ' + (all ? 'dom na kľúč' + (sel.length > house.length ? ' a zváracie práce' : '') : sel.join(', ')) + '.'];
+      const all = chips.every(c => c.checked);
+      const parts = ['Dobrý deň, mám záujem o ' + (all ? 'dom na kľúč' : sel.join(', ')) + '.'];
       if (txt('obec')) parts.push('Miesto stavby: ' + txt('obec') + '.');
       if (radio('projekt')) parts.push('Projekt: ' + radio('projekt') + '.');
       if (radio('kedy')) parts.push('Termín: ' + radio('kedy') + '.');
@@ -158,7 +157,7 @@
     const sync = () => {
       chips.forEach(c => $('.g-' + c.value, svg).classList.toggle('on', c.checked));
       const sel = chips.filter(c => c.checked).map(c => c.dataset.t);
-      put('#tbRozsah', house.every(c => c.checked) ? 'celý dom na kľúč' + ($('input[value="zvar"]', f).checked ? ', zváracie práce' : '') : sel.join(', '), 'zatiaľ nič nie je vybraté');
+      put('#tbRozsah', chips.every(c => c.checked) ? 'celý dom na kľúč' : sel.join(', '), 'zatiaľ nič nie je vybraté');
       put('#tbMeno', txt('meno'), 'nevyplnené');
       put('#tbObec', txt('obec'), 'nevyplnené');
       put('#tbProjekt', radio('projekt'), 'nevyplnené');
@@ -170,8 +169,8 @@
     f.addEventListener('input', sync);
     f.addEventListener('change', sync);
     $('#planAll').addEventListener('click', () => {
-      const all = house.every(c => c.checked);
-      house.forEach(c => { c.checked = !all; });
+      const all = chips.every(c => c.checked);
+      chips.forEach(c => { c.checked = !all; });
       sync();
     });
     f.addEventListener('submit', (e) => {
