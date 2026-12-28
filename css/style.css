@@ -44,7 +44,7 @@ p{text-wrap:pretty}
 .bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:40;display:flex;align-items:center;gap:28px;padding:0 var(--gut);
   background:rgba(232,229,222,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:115%;letter-spacing:.06em;font-size:1rem}
-.brand img{width:40px;height:40px;border-radius:2px}
+.brand img{width:auto;height:44px}
 .nav{margin-left:auto;display:flex;gap:clamp(16px,2vw,26px)}
 .nav a{text-decoration:none;font-size:.92rem;font-weight:600;font-stretch:90%;position:relative;padding:6px 0;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
@@ -323,7 +323,7 @@ p{text-wrap:pretty}
 .foot{background:var(--navy2);color:var(--bone2);padding:56px 0 calc(28px + env(safe-area-inset-bottom));font-size:.9rem}
 .foot__in{display:grid;grid-template-columns:auto 1fr auto;gap:40px}
 .foot__brand{display:flex;gap:14px;align-items:flex-start;color:var(--bone)}
-.foot__brand img{width:64px;height:64px}
+.foot__brand img{width:min(240px,100%);height:auto}
 .legal p{margin-bottom:10px}
 .foot strong{color:var(--bone)}
 .foot__links{display:flex;flex-direction:column;gap:10px}
