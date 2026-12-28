@@ -180,7 +180,7 @@ p{text-wrap:pretty}
 .hero h1{font-size:clamp(3.2rem,8.2vw,7.6rem);font-stretch:66%;font-weight:850;line-height:.9;letter-spacing:-.015em}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--o) 58%,var(--o) 86%,transparent 86%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
 .kota--hero{margin:34px 0 22px;max-width:520px}
-.hero__lead{font-size:1.15rem;max-width:36ch;color:var(--ink2)}
+.hero__lead{font-size:1.3rem;line-height:1.5;max-width:34ch;margin-top:26px;color:var(--ink2)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero__frame{position:relative;overflow:hidden;background:var(--navy);margin:0;min-height:calc(100svh - var(--bar))}
 .hero__one{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 50%;transform:translate3d(0,var(--bgy,0px),0) scale(1.06);transform-origin:50% 30%}
@@ -371,7 +371,7 @@ p{text-wrap:pretty}
   .hero__where{display:none}
   .hero h1{font-size:clamp(3rem,15.5vw,5.2rem);background:var(--paper);width:fit-content;margin:-64px 0 0 calc(var(--gut) * -1);padding:14px 16px 4px var(--gut);position:relative}
   .kota--hero{margin:22px 0 16px}
-  .hero__lead{font-size:1.05rem}
+  .hero__lead{font-size:1.1rem;margin-top:14px}
   .hero__cta .btn{flex:1 1 100%}
   .hero__frame figcaption{left:auto;right:12px;bottom:auto;top:12px}
   .dom{grid-template-columns:1fr;margin-bottom:64px}
