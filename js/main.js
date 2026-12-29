@@ -190,16 +190,29 @@
 
   // lightbox
   const lb = $('#lb'), lbImg = $('img', lb);
-  const items = $$('[data-lb]');
-  let idx = 0, last = null;
+  const lbName = $('.lb__cap b', lb), lbCount = $('.lb__cap span', lb), navs = $$('.lb__nav', lb);
+  // šípky listujú len fotky toho istého domu (alebo len galériu, len projekt)
+  const nameOf = (g) => {
+    if (g.matches('.dom')) return $('.dom__no', g).textContent;
+    if (g.matches('.proj27')) return 'Projekt 2027';
+    if (g.matches('.rail')) return 'Zo stavieb';
+    return 'Pohľad z dronu';
+  };
+  let items = [], idx = 0, last = null;
   const show = (i) => {
     idx = (i + items.length) % items.length;
     lbImg.src = items[idx].dataset.lb;
     lbImg.alt = $('img', items[idx]).alt;
+    lbCount.textContent = items.length > 1 ? `${idx + 1} / ${items.length}` : '';
   };
   const close = () => { lb.hidden = true; document.body.style.overflow = ''; last && last.focus(); };
-  items.forEach((b, i) => b.addEventListener('click', () => {
-    last = b; show(i); lb.hidden = false; document.body.style.overflow = 'hidden';
+  $$('[data-lb]').forEach(b => b.addEventListener('click', () => {
+    const g = b.closest('.dom, .mapa, .proj27, .rail');
+    last = b;
+    items = $$('[data-lb]', g);
+    lbName.textContent = nameOf(g);
+    navs.forEach(n => { n.hidden = items.length < 2; });
+    show(items.indexOf(b)); lb.hidden = false; document.body.style.overflow = 'hidden';
     $('.lb__x', lb).focus();
   }));
   $('.lb__x', lb).addEventListener('click', close);
