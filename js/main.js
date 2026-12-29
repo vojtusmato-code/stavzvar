@@ -190,6 +190,12 @@
       if (!m) { err.hidden = false; return; }
       location.href = 'sms:+421949761341?&body=' + encodeURIComponent(m);
     });
+    // na počítači SMS často nejde, preto aj e-mail
+    $('#planMail').addEventListener('click', () => {
+      const m = message();
+      if (!m) { err.hidden = false; return; }
+      location.href = 'mailto:stavzvarsro@gmail.com?subject=' + encodeURIComponent('Dopyt zo stránky') + '&body=' + encodeURIComponent(m);
+    });
     $('#planCopy').addEventListener('click', async () => {
       const m = message();
       if (!m) { err.hidden = false; return; }
