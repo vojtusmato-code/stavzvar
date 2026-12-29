@@ -54,7 +54,7 @@
     const vh = innerHeight;
     // úvod: strecha v popredí ide rýchlejšie ako dom v pozadí
     const fr = frame.getBoundingClientRect();
-    if (fr.bottom > 0) {
+    if (fr.bottom > 0 && !still) {
       const t = clamp(-fr.top / Math.max(fr.height, 1), 0, 1);
       frame.style.setProperty('--bgy', (t * 40).toFixed(1) + 'px');
       frame.style.setProperty('--fgy', (t * -110).toFixed(1) + 'px');
@@ -66,7 +66,8 @@
     const s = p * N;
     shots.forEach((img, i) => {
       if (!i) return;
-      const k = clamp((s - i + 0.25) / 0.5);
+      // pri obmedzenom pohybe sa fotka len vymení, nerastie
+      const k = still ? +(s >= i - 0.25) : clamp((s - i + 0.25) / 0.5);
       img.style.setProperty('--r', (1 - k).toFixed(4));
     });
     bar.style.setProperty('--bp', p.toFixed(4));
@@ -77,16 +78,14 @@
       cap.textContent = steps[a].querySelector('b').textContent;
     }
   };
-  if (!still) {
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
-    // fotky postupu načítať vopred, nech pri scrolle neskáču
-    if ('IntersectionObserver' in window) {
-      const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { shots.forEach(i => i.loading = 'eager'); pre.disconnect(); } }, { rootMargin: '150% 0px' });
-      pre.observe(build);
-    }
-  } else steps.forEach(li => li.classList.add('on'));
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+  // fotky postupu načítať vopred, nech pri scrolle neskáču
+  if ('IntersectionObserver' in window) {
+    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { shots.forEach(i => i.loading = 'eager'); pre.disconnect(); } }, { rootMargin: '150% 0px' });
+    pre.observe(build);
+  }
 
   // služby: náhľad fotky pri kurzore (len myš)
   const peek = $('#svcPeek');
@@ -143,11 +142,21 @@
     const radio = n => { const r = $(`input[name="${n}"]:checked`, f); return r ? r.value : ''; };
     const txt = n => f.elements[n].value.trim();
     const put = (id, v, empty) => { const d = $(id); d.textContent = v || empty; d.classList.toggle('empty', !v); };
+    // tri rozsahy: holostavba, holodom, dom na kľúč (rovnaké ako v tabuľke pri službách)
+    const presets = $$('[data-set]', f).map(b => ({ b, name: b.dataset.t, set: b.dataset.set.split(' ') }));
+    const picked = () => {
+      const on = chips.filter(c => c.checked).map(c => c.value);
+      return presets.find(p => p.set.length === on.length && p.set.every(v => on.includes(v)));
+    };
+    const usePreset = (key) => {
+      const p = presets.find(x => x.b.dataset.key === key);
+      if (p) { chips.forEach(c => { c.checked = p.set.includes(c.value); }); sync(); }
+    };
     const message = () => {
       const sel = chips.filter(c => c.checked).map(c => c.dataset.t);
       if (!sel.length) return '';
-      const all = chips.every(c => c.checked);
-      const parts = ['Dobrý deň, mám záujem o ' + (all ? 'dom na kľúč' : sel.join(', ')) + '.'];
+      const p = picked();
+      const parts = ['Dobrý deň, mám záujem o ' + (p ? p.name : 'tieto práce: ' + sel.join(', ')) + '.'];
       if (txt('obec')) parts.push('Miesto stavby: ' + txt('obec') + '.');
       if (radio('projekt')) parts.push('Projekt: ' + radio('projekt') + '.');
       if (radio('kedy')) parts.push('Termín: ' + radio('kedy') + '.');
@@ -157,7 +166,9 @@
     const sync = () => {
       chips.forEach(c => $('.g-' + c.value, svg).classList.toggle('on', c.checked));
       const sel = chips.filter(c => c.checked).map(c => c.dataset.t);
-      put('#tbRozsah', chips.every(c => c.checked) ? 'celý dom na kľúč' : sel.join(', '), 'zatiaľ nič nie je vybraté');
+      const p = picked();
+      presets.forEach(x => x.b.setAttribute('aria-pressed', String(x === p)));
+      put('#tbRozsah', p ? p.b.textContent : sel.join(', '), 'zatiaľ nič nie je vybraté');
       put('#tbMeno', txt('meno'), 'nevyplnené');
       put('#tbObec', txt('obec'), 'nevyplnené');
       put('#tbProjekt', radio('projekt'), 'nevyplnené');
@@ -168,11 +179,11 @@
     };
     f.addEventListener('input', sync);
     f.addEventListener('change', sync);
-    $('#planAll').addEventListener('click', () => {
-      const all = chips.every(c => c.checked);
-      chips.forEach(c => { c.checked = !all; });
-      sync();
-    });
+    presets.forEach(p => p.b.addEventListener('click', () => {
+      if (picked() === p) { chips.forEach(c => { c.checked = false; }); sync(); } else usePreset(p.b.dataset.key);
+    }));
+    // odkazy z tabuľky rozsahov predvyplnia plánovač
+    $$('[data-pick]').forEach(a => a.addEventListener('click', () => usePreset(a.dataset.pick)));
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const m = message();
