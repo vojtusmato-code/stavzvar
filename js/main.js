@@ -190,6 +190,11 @@
       if (!m) { err.hidden = false; return; }
       location.href = 'sms:+421949761341?&body=' + encodeURIComponent(m);
     });
+    $('#planWa').addEventListener('click', () => {
+      const m = message();
+      if (!m) { err.hidden = false; return; }
+      window.open('https://wa.me/421949761341?text=' + encodeURIComponent(m), '_blank', 'noopener');
+    });
     // na počítači SMS často nejde, preto aj e-mail
     $('#planMail').addEventListener('click', () => {
       const m = message();
