@@ -4,6 +4,24 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  // výška okna sa na mobile zamkne: schovanie lišty prehliadača nesmie zmeniť výšku sekcií,
+  // inak stránka poskočí. Prepočíta sa len pri zmene šírky (otočenie) alebo na počítači.
+  const root = document.documentElement;
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  let lockW = 0, lockH = 0;
+  const lockVh = () => {
+    if (innerWidth === lockW && !mouse.matches) return;
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;top:0;visibility:hidden;height:100vh;height:100svh';
+    document.body.append(probe);
+    lockW = innerWidth;
+    lockH = probe.offsetHeight || innerHeight;
+    probe.remove();
+    root.style.setProperty('--vh', lockH / 100 + 'px');
+  };
+  lockVh();
+  addEventListener('resize', lockVh);
+
   // menu
   const burger = $('#burger'), nav = $('#nav');
   const setMenu = (open) => {
@@ -62,7 +80,7 @@
     // postup stavby
     const r = build.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) return;
-    const p = clamp(-r.top / Math.max(r.height - vh, 1));
+    const p = clamp(-r.top / Math.max(r.height - lockH, 1));
     const s = p * N;
     shots.forEach((img, i) => {
       if (!i) return;

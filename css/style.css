@@ -174,7 +174,7 @@ p{text-wrap:pretty}
 .js .kota:not(.in){--k:0}
 
 /* úvod */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-top:var(--bar)}
+.hero{min-height:calc(100 * var(--vh,1svh));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-top:var(--bar)}
 .hero__copy{align-self:center;padding:56px var(--gut) 64px;max-width:780px;justify-self:end;width:100%;position:relative;z-index:2}
 .hero__where{font-weight:600;font-stretch:110%;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;color:var(--ink2);margin-bottom:22px}
 .hero h1{font-size:clamp(3.2rem,8.2vw,7.6rem);font-stretch:66%;font-weight:850;line-height:.9;letter-spacing:-.015em}
@@ -182,7 +182,7 @@ p{text-wrap:pretty}
 .kota--hero{margin:34px 0 22px;max-width:520px}
 .hero__lead{font-size:1.3rem;line-height:1.5;max-width:34ch;margin-top:26px;color:var(--ink2)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero__frame{position:relative;overflow:hidden;background:var(--navy);margin:0;min-height:calc(100svh - var(--bar))}
+.hero__frame{position:relative;overflow:hidden;background:var(--navy);margin:0;min-height:calc(calc(100 * var(--vh,1svh)) - var(--bar))}
 .hero__one{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 50%;transform:translate3d(0,var(--bgy,0px),0) scale(1.06);transform-origin:50% 30%}
 .hero__frame figcaption{position:absolute;left:16px;bottom:14px;z-index:2;background:var(--paper);color:var(--ink);font-size:.78rem;padding:5px 10px;font-weight:600;font-stretch:95%}
 
@@ -264,8 +264,9 @@ p{text-wrap:pretty}
 .proj27__cta .btn{flex:1 1 auto}
 
 /* postup stavby: vrchol stránky */
-.build{position:relative;height:calc(7 * 70svh + 100svh);background:var(--navy);color:var(--bone)}
-.build__pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);padding:calc(var(--bar) + 28px) var(--gut) 32px;max-width:1500px;margin:0 auto}
+/* --vh nastavuje main.js: v Chrome na iPhone sa svh mení s lištou a stránka by pri každom schovaní lišty poskočila */
+.build{position:relative;height:calc(7 * calc(70 * var(--vh,1svh)) + calc(100 * var(--vh,1svh)));background:var(--navy);color:var(--bone)}
+.build__pin{position:sticky;top:0;height:calc(100 * var(--vh,1svh));display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);padding:calc(var(--bar) + 28px) var(--gut) 32px;max-width:1500px;margin:0 auto}
 .build__side{display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:34px}
 .build h2{font-size:clamp(2rem,3.6vw,3.3rem);margin-bottom:28px;color:var(--bone)}
 .build__list{list-style:none;counter-reset:s}
@@ -280,7 +281,7 @@ p{text-wrap:pretty}
 .build__kota::before,.build__kota::after{content:"";position:absolute;left:-7px;width:15px;height:1px;background:var(--bone)}
 .build__kota::before{top:0}.build__kota::after{bottom:0}
 .build__kota i{position:absolute;left:-1px;top:0;width:3px;height:100%;background:var(--o);transform-origin:top;transform:scaleY(var(--bp,0))}
-.build__stage{position:relative;align-self:center;aspect-ratio:4/3;width:100%;max-height:calc(100svh - var(--bar) - 70px);overflow:hidden;background:#0b1224;justify-self:center}
+.build__stage{position:relative;align-self:center;aspect-ratio:4/3;width:100%;max-height:calc(calc(100 * var(--vh,1svh)) - var(--bar) - 70px);overflow:hidden;background:#0b1224;justify-self:center}
 .build__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(calc(var(--r,1) * 100%) 0 0 0)}
 .build__stage img:first-child{clip-path:none}
 .build__cap{position:absolute;left:0;bottom:0;z-index:2;background:var(--o);color:var(--o-ink);font-weight:800;font-stretch:80%;padding:8px 14px;font-size:1rem}
@@ -397,7 +398,7 @@ p{text-wrap:pretty}
 }
 @media (max-width:860px){
   .hero{grid-template-columns:1fr}
-  .hero__frame{order:-1;min-height:0;height:60svh}
+  .hero__frame{order:-1;min-height:0;height:calc(60 * var(--vh,1svh))}
   .hero__copy{padding:0 var(--gut) 48px;justify-self:stretch;max-width:none}
   .hero__where{display:none}
   .hero h1{font-size:clamp(3rem,15.5vw,5.2rem);background:var(--paper);width:fit-content;margin:-64px 0 0 calc(var(--gut) * -1);padding:14px 16px 4px var(--gut);position:relative}
@@ -416,9 +417,9 @@ p{text-wrap:pretty}
   .proj27__grid{grid-template-columns:minmax(0,1fr)}
   .proj27__sheet{position:static;padding:22px 18px 18px}
   .proj27__head h2{font-size:clamp(2rem,8.8vw,3rem)}
-  .build{height:calc(7 * 60svh + 100svh)}
+  .build{height:calc(7 * calc(60 * var(--vh,1svh)) + calc(100 * var(--vh,1svh)))}
   .build__pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:calc(var(--bar) + 12px) var(--gut) 16px;gap:18px;align-content:start}
-  .build__stage{order:-1;max-height:40svh;width:100%;align-self:start}
+  .build__stage{order:-1;max-height:calc(40 * var(--vh,1svh));width:100%;align-self:start}
   .build__side{justify-content:flex-start;padding-left:22px}
   .build h2{font-size:1.6rem;margin-bottom:10px}
   .build__list li{padding:3px 0}
