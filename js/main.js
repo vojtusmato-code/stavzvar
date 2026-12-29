@@ -124,6 +124,13 @@
   $('#railPrev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: still ? 'auto' : 'smooth' }));
   $('#railNext').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: still ? 'auto' : 'smooth' }));
 
+  $('#railAll').addEventListener('click', (e) => {
+    const more = $$('[data-lb][hidden]', rail);
+    more.forEach(b => { b.hidden = false; });
+    e.currentTarget.remove();
+    more[0].focus({ preventScroll: true });
+  });
+
   // razítko sa skryje pri kontakte, kde je všetko na očiach
   const kon = $('#kontakt');
   if (kon && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => stamp.classList.toggle('away', e.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(kon);
@@ -152,81 +159,20 @@
     }
   }
 
-  // plánovač: výkres + správa (nič sa neukladá)
-  const f = $('#ponuka');
-  if (f) {
-    const svg = $('#planSvg'), msgEl = $('#planMsg'), err = $('#offerErr');
-    const chips = $$('input[name="e"]', f);
-    const radio = n => { const r = $(`input[name="${n}"]:checked`, f); return r ? r.value : ''; };
-    const txt = n => f.elements[n].value.trim();
-    const put = (id, v, empty) => { const d = $(id); d.textContent = v || empty; d.classList.toggle('empty', !v); };
-    // tri rozsahy: holostavba, holodom, dom na kľúč (rovnaké ako v tabuľke pri službách)
-    const presets = $$('[data-set]', f).map(b => ({ b, name: b.dataset.t, set: b.dataset.set.split(' ') }));
-    const picked = () => {
-      const on = chips.filter(c => c.checked).map(c => c.value);
-      return presets.find(p => p.set.length === on.length && p.set.every(v => on.includes(v)));
-    };
-    const usePreset = (key) => {
-      const p = presets.find(x => x.b.dataset.key === key);
-      if (p) { chips.forEach(c => { c.checked = p.set.includes(c.value); }); sync(); }
-    };
-    const message = () => {
-      const sel = chips.filter(c => c.checked).map(c => c.dataset.t);
-      if (!sel.length) return '';
-      const p = picked();
-      const parts = ['Dobrý deň, mám záujem o ' + (p ? p.name : 'tieto práce: ' + sel.join(', ')) + '.'];
-      if (txt('obec')) parts.push('Miesto stavby: ' + txt('obec') + '.');
-      if (radio('projekt')) parts.push('Projekt: ' + radio('projekt') + '.');
-      if (radio('kedy')) parts.push('Termín: ' + radio('kedy') + '.');
-      if (txt('meno')) parts.push(txt('meno'));
-      return parts.join(' ');
-    };
-    const sync = () => {
-      chips.forEach(c => $('.g-' + c.value, svg).classList.toggle('on', c.checked));
-      const sel = chips.filter(c => c.checked).map(c => c.dataset.t);
-      const p = picked();
-      presets.forEach(x => x.b.setAttribute('aria-pressed', String(x === p)));
-      put('#tbRozsah', p ? p.b.textContent : sel.join(', '), 'zatiaľ nič nie je vybraté');
-      put('#tbMeno', txt('meno'), 'nevyplnené');
-      put('#tbObec', txt('obec'), 'nevyplnené');
-      put('#tbProjekt', radio('projekt'), 'nevyplnené');
-      put('#tbKedy', radio('kedy'), 'nevyplnené');
-      const m = message();
-      msgEl.textContent = m || 'Tu sa poskladá vaša správa.';
-      if (m) err.hidden = true;
-    };
-    f.addEventListener('input', sync);
-    f.addEventListener('change', sync);
-    presets.forEach(p => p.b.addEventListener('click', () => {
-      if (picked() === p) { chips.forEach(c => { c.checked = false; }); sync(); } else usePreset(p.b.dataset.key);
-    }));
-    // odkazy z tabuľky rozsahov predvyplnia plánovač
-    $$('[data-pick]').forEach(a => a.addEventListener('click', () => usePreset(a.dataset.pick)));
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const m = message();
-      if (!m) { err.hidden = false; return; }
-      location.href = 'sms:+421949761341?&body=' + encodeURIComponent(m);
-    });
-    $('#planWa').addEventListener('click', () => {
-      const m = message();
-      if (!m) { err.hidden = false; return; }
-      window.open('https://wa.me/421949761341?text=' + encodeURIComponent(m), '_blank', 'noopener');
-    });
-    // na počítači SMS často nejde, preto aj e-mail
-    $('#planMail').addEventListener('click', () => {
-      const m = message();
-      if (!m) { err.hidden = false; return; }
-      location.href = 'mailto:stavzvarsro@gmail.com?subject=' + encodeURIComponent('Dopyt zo stránky') + '&body=' + encodeURIComponent(m);
-    });
-    $('#planCopy').addEventListener('click', async () => {
-      const m = message();
-      if (!m) { err.hidden = false; return; }
-      try { await navigator.clipboard.writeText(m); msgEl.textContent = m + '\n\nSkopírované. Vložte do SMS, WhatsAppu alebo e-mailu.'; }
-      catch { msgEl.textContent = m + '\n\nOznačte text a skopírujte ho ručne.'; }
-    });
-    sync();
-  }
+  // kontakt: odkazy pri rozsahoch predvyplnia text správy (nič sa neukladá ani neodosiela)
+  const fillMsg = (what) => {
+    const text = 'Dobrý deň, mám záujem o ' + what + '.', t = encodeURIComponent(text);
+    $('[data-msg="wa"]').href = 'https://wa.me/421949761341?text=' + t;
+    $('[data-msg="sms"]').href = 'sms:+421949761341?&body=' + t;
+    $('[data-msg="mail"]').href = 'mailto:stavzvarsro@gmail.com?subject=' + encodeURIComponent('Dopyt zo stránky') + '&body=' + t;
+    return text;
+  };
+  fillMsg('stavbu domu');
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    const out = $('#ozviTxt');
+    out.textContent = 'V správe už bude napísané: „' + fillMsg(a.dataset.pick) + '“';
+    out.hidden = false;
+  }));
 
   // lightbox
   const lb = $('#lb'), lbImg = $('img', lb);
