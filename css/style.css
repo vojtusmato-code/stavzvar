@@ -91,6 +91,9 @@ p{text-wrap:pretty}
 .ozvi__tel{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:150px;padding:20px 28px;background:var(--o);color:var(--o-ink);text-decoration:none;font-weight:700}
 .ozvi__tel b{font-size:clamp(2.1rem,5vw,4rem);font-stretch:70%;font-weight:850;line-height:1;white-space:nowrap}
 .ozvi__msg{display:grid;gap:10px}
+/* SMS má zmysel na mobile, kopírovanie e-mailu na počítači */
+.ozvi__copy{display:none;background:none;border:0;font-family:inherit;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.ozvi__sms{display:none}.ozvi__copy{display:inline-flex}}
 .ozvi__txt{grid-column:1/-1;color:var(--bone2)}
 .plan .btn--line{color:var(--bone)}
 @media (hover:hover) and (pointer:fine){.plan .btn--line:hover{background:var(--bone);color:var(--ink)}.ozvi__tel:hover{background:#ff9a3c}}
@@ -214,6 +217,7 @@ p{text-wrap:pretty}
 .proj27__list dd{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .proj27__sum{padding:8px 12px 10px;border-top:1px solid var(--ink);font-size:.82rem;color:var(--ink2);font-variant-numeric:tabular-nums}
 .proj27__sum strong{color:var(--ink)}
+.proj27__cena{margin-top:18px;color:var(--ink2);font-size:.95rem}
 .proj27__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .proj27__cta .btn{flex:1 1 auto}
 

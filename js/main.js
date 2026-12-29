@@ -177,6 +177,15 @@
     out.hidden = false;
   }));
 
+  // počítač: skopírovať e-mail, keď človek nemá poštový program
+  const copy = $('#copyMail');
+  copy.addEventListener('click', async () => {
+    const mail = 'stavzvarsro@gmail.com', label = 'Skopírovať e-mail';
+    try { await navigator.clipboard.writeText(mail); copy.textContent = 'E-mail je skopírovaný'; }
+    catch { copy.textContent = mail; }
+    setTimeout(() => { copy.textContent = label; }, 4000);
+  });
+
   // lightbox
   const lb = $('#lb'), lbImg = $('img', lb);
   const lbName = $('.lb__cap b', lb), lbCount = $('.lb__cap span', lb), navs = $$('.lb__nav', lb);
