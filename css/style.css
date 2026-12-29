@@ -170,8 +170,10 @@ p{text-wrap:pretty}
 .kroky img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .kroky span{display:block;border-top:2px solid var(--ink);margin-top:8px;padding-top:6px;font-size:.88rem;font-weight:600}
 .dom__more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.dom__more button:only-child{grid-column:1/-1}
 .dom__more button{overflow:hidden;cursor:zoom-in}
 .dom__more img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto;transition:transform .4s var(--ease)}
+.dom__more button:only-child img{aspect-ratio:2/1}
 @media (hover:hover) and (pointer:fine){
   .dom__img:hover img{transform:scale(1.02)}
   .dom__more button:hover img{transform:scale(1.05)}
