@@ -213,6 +213,7 @@ p{text-wrap:pretty}
 .mapa figcaption b{display:block;color:var(--ink);font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.15;margin-bottom:10px}
 .kroky{grid-column:1/-1;list-style:none;margin:100px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .kroky--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kroky--8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .kroky button{display:block;width:100%;overflow:hidden;cursor:zoom-in}
 .kroky img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .kroky span{display:block;border-top:2px solid var(--ink);margin-top:8px;padding-top:6px;font-size:.88rem;font-weight:600}
@@ -408,7 +409,7 @@ p{text-wrap:pretty}
   .dom__img,.dom--b .dom__img{grid-column:1;grid-row:1;margin:0 calc(var(--gut) * -1)}
   .dom__img img{aspect-ratio:16/10}
   .mapa{grid-template-columns:1fr}
-  .kroky,.kroky--4{grid-row:3;margin:28px calc(var(--gut) * -1) 0;padding:0 var(--gut) 12px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut)}
+  .kroky,.kroky--4,.kroky--8{grid-row:3;margin:28px calc(var(--gut) * -1) 0;padding:0 var(--gut) 12px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut)}
   .kroky li{scroll-snap-align:start}
   .dom__sheet,.dom--b .dom__sheet{grid-column:1;grid-row:2;margin:-40px 0 0 14px;padding:22px 18px 18px}
   .tb div{grid-template-columns:112px minmax(0,1fr)}
