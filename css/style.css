@@ -467,3 +467,8 @@ p{text-wrap:pretty}
 }
 
 @view-transition{navigation:auto}
+/* najmenšie mobily */
+@media (max-width:350px){
+  .seg span{padding:0 6px;font-stretch:78%;font-size:.95rem}
+  .scope thead th{font-size:.95rem;font-stretch:64%}
+}
