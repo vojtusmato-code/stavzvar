@@ -63,7 +63,7 @@
   // scroll: parallax úvodu + rastúci dom
   const frame = $('.hero__frame');
   const build = $('#postup'), shots = $$('.build__stage img'), steps = $$('#buildList li');
-  const bar = $('#buildBar'), cap = $('#buildCap');
+  const bar = $('#buildBar'), cap = $('#buildCap'), more = $('#buildMore');
   const N = shots.length;
   let active = -1, ticking = false;
 
@@ -93,7 +93,10 @@
     if (a !== active) {
       active = a;
       steps.forEach((li, i) => { li.classList.toggle('on', i === a); li.classList.toggle('done', i < a); });
+      const n = +steps[a].dataset.n;
       cap.textContent = steps[a].querySelector('b').textContent;
+      more.textContent = `Pozrieť ${n} ${n < 5 ? 'fotky' : 'fotiek'}`;
+      more.setAttribute('aria-label', `${more.textContent}: ${cap.textContent}`);
     }
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -187,20 +190,35 @@
   let items = [], idx = 0, last = null;
   const show = (i) => {
     idx = (i + items.length) % items.length;
-    lbImg.src = items[idx].dataset.lb;
-    lbImg.alt = $('img', items[idx]).alt;
+    lbImg.src = items[idx].src;
+    lbImg.alt = items[idx].alt;
+    // susedná fotka vopred, nech listovanie nečaká
+    if (items.length > 1) new Image().src = items[(idx + 1) % items.length].src;
     lbCount.textContent = items.length > 1 ? `${idx + 1} / ${items.length}` : '';
   };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; last && last.focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; last && last.focus({ preventScroll: true }); };
+  const open = (from, name, list, i) => {
+    last = from;
+    items = list;
+    lbName.textContent = name;
+    navs.forEach(n => { n.hidden = items.length < 2; });
+    show(i); lb.hidden = false; document.body.style.overflow = 'hidden';
+    $('.lb__x', lb).focus({ preventScroll: true });
+  };
   $$('[data-lb]').forEach(b => b.addEventListener('click', () => {
     const g = b.closest('.dom, .mapa, .proj27, .rail');
-    last = b;
-    items = $$('[data-lb]', g);
-    lbName.textContent = nameOf(g);
-    navs.forEach(n => { n.hidden = items.length < 2; });
-    show(items.indexOf(b)); lb.hidden = false; document.body.style.overflow = 'hidden';
-    $('.lb__x', lb).focus();
+    const all = $$('[data-lb]', g);
+    open(b, nameOf(g), all.map(x => ({ src: x.dataset.lb, alt: $('img', x).alt })), all.indexOf(b));
   }));
+  // postup stavby: fotky k práve zobrazenému bodu, img/postup/<bod>-<poradie>.webp
+  $('.build__stage').addEventListener('click', () => {
+    const li = steps[Math.max(active, 0)], step = Math.max(active, 0) + 1, name = $('b', li).textContent;
+    const list = Array.from({ length: +li.dataset.n }, (_, i) => ({
+      src: `img/postup/${step}-${String(i + 1).padStart(2, '0')}.webp`,
+      alt: `${name}, fotka ${i + 1}`,
+    }));
+    open(more, name, list, 0);
+  });
   $('.lb__x', lb).addEventListener('click', close);
   $('.lb__prev', lb).addEventListener('click', () => show(idx - 1));
   $('.lb__next', lb).addEventListener('click', () => show(idx + 1));

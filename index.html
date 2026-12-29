@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin-wdth-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="img/uvod-dom.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/uvod-dom-m.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -279,14 +279,14 @@
     <div class="build__side">
       <h2>Takto u nás rastie dom</h2>
       <ol class="build__list" id="buildList">
-        <li class="on"><b>Pozemok a výkop</b><span>Obhliadka, vytýčenie a výkop základov vlastnou technikou.</span></li>
-        <li><b>Základová doska</b><span>Rovná a zateplená doska, na ktorej stojí celý dom.</span></li>
-        <li><b>Hrubá stavba</b><span>Murivo z tehlových blokov, vence a preklady.</span></li>
-        <li><b>Krov a strecha</b><span>Krov, latovanie a krytina. Dom je pod strechou.</span></li>
-        <li><b>Okná a dvere</b><span>Okná, vchodové aj terasové dvere. Dom je uzavretý.</span></li>
-        <li><b>Rozvody a kúrenie</b><span>Elektrina, rozvádzač, rozdeľovač a podlahové kúrenie.</span></li>
-        <li><b>Sadrokartón a poter</b><span>Zateplené podhľady a poter. Interiér je pripravený.</span></li>
-        <li><b>Fasáda a kľúče</b><span>Zateplenie, finálna kontrola a odovzdanie kľúčov.</span></li>
+        <li class="on" data-n="10"><b>Pozemok a výkop</b><span>Obhliadka, vytýčenie a výkop základov vlastnou technikou.</span></li>
+        <li data-n="27"><b>Základová doska</b><span>Rovná a zateplená doska, na ktorej stojí celý dom.</span></li>
+        <li data-n="33"><b>Hrubá stavba</b><span>Murivo z tehlových blokov, vence a preklady.</span></li>
+        <li data-n="11"><b>Krov a strecha</b><span>Krov, latovanie a krytina. Dom je pod strechou.</span></li>
+        <li data-n="12"><b>Okná a dvere</b><span>Okná, vchodové aj terasové dvere. Dom je uzavretý.</span></li>
+        <li data-n="4"><b>Rozvody a kúrenie</b><span>Elektrina, rozvádzač, rozdeľovač a podlahové kúrenie.</span></li>
+        <li data-n="7"><b>Sadrokartón a poter</b><span>Zateplené podhľady a poter. Interiér je pripravený.</span></li>
+        <li data-n="8"><b>Fasáda a kľúče</b><span>Zateplenie, finálna kontrola a odovzdanie kľúčov.</span></li>
       </ol>
       <div class="build__kota" aria-hidden="true"><i id="buildBar"></i></div>
     </div>
@@ -299,7 +299,10 @@
       <img src="img/p11.webp" alt="Rúrky podlahového kúrenia položené na izolácii" loading="lazy" width="1600" height="1200">
       <img src="img/p15.webp" alt="Sadrokartónový podhľad s izoláciou" loading="lazy" width="1600" height="1200">
       <img src="img/d2-omietka.webp" alt="Dom s hotovou bielou omietkou a čiernou strechou" loading="lazy" width="1600" height="900">
-      <p class="build__cap" id="buildCap" aria-hidden="true">Pozemok a výkop</p>
+      <div class="build__foot">
+        <p class="build__cap" id="buildCap" aria-hidden="true">Pozemok a výkop</p>
+        <button type="button" class="build__more" id="buildMore">Pozrieť fotky</button>
+      </div>
     </div>
   </div>
 </section>
@@ -474,6 +477,6 @@
   <p class="lb__cap" aria-live="polite"><b></b><span></span></p>
 </div>
 
-<script src="js/main.js?v=9" defer></script>
+<script src="js/main.js?v=10" defer></script>
 </body>
 </html>

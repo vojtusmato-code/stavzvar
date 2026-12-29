@@ -238,7 +238,11 @@ p{text-wrap:pretty}
 .build__stage{position:relative;align-self:center;aspect-ratio:4/3;width:100%;max-height:calc(calc(100 * var(--vh,1svh)) - var(--bar) - 70px);overflow:hidden;background:#0b1224;justify-self:center}
 .build__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(calc(var(--r,1) * 100%) 0 0 0)}
 .build__stage img:first-child{clip-path:none}
-.build__cap{position:absolute;left:0;bottom:0;z-index:2;background:var(--o);color:var(--o-ink);font-weight:800;font-stretch:80%;padding:8px 14px;font-size:1rem}
+.build__stage{cursor:zoom-in}
+.build__foot{position:absolute;left:0;bottom:0;z-index:2;display:flex;align-items:stretch}
+.build__more{background:var(--paper);color:var(--ink);font-weight:800;font-stretch:80%;font-size:1rem;padding:8px 14px;min-height:44px;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.build__more:hover{background:#fff}}
+.build__cap{display:flex;align-items:center;background:var(--o);color:var(--o-ink);font-weight:800;font-stretch:80%;padding:8px 14px;font-size:1rem}
 
 /* služby: výkaz prác */
 .svc{padding-top:clamp(96px,13vw,170px);padding-bottom:clamp(80px,10vw,130px);position:relative}
@@ -372,7 +376,7 @@ p{text-wrap:pretty}
   .proj27__head h2{font-size:clamp(2rem,8.8vw,3rem)}
   .build{height:calc(7 * calc(42 * var(--vh,1svh)) + calc(100 * var(--vh,1svh)))}
   .build__pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:calc(var(--bar) + 12px) var(--gut) 16px;gap:18px;align-content:start}
-  .build__stage{order:-1;max-height:calc(40 * var(--vh,1svh));width:100%;align-self:start}
+  .build__stage{order:-1;max-height:min(calc(40 * var(--vh,1svh)),calc(100 * var(--vh,1svh) - 445px));width:100%;align-self:start}
   .build__side{justify-content:flex-start;padding-left:22px}
   .build h2{font-size:1.6rem;margin-bottom:10px}
   .build__list li{padding:3px 0}
